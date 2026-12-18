@@ -31,8 +31,14 @@ jobs:
           mkdir -p app/src/main/res/drawable
 
           if [ -f icon.png ]; then
-            cp icon.png app/src/main/res/drawable/icon.png
-            sed -i 's|android:label="@string/app_name"|android:icon="@drawable/icon" android:label="@string/app_name"|' app/src/main/AndroidManifest.xml
+            if ! command -v convert >/dev/null 2>&1; then
+              sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+            fi
+            if convert icon.png -resize 256x256! app/src/main/res/drawable/icon.png 2>/dev/null; then
+              sed -i 's|android:label="@string/app_name"|android:icon="@drawable/icon" android:label="@string/app_name"|' app/src/main/AndroidManifest.xml
+            else
+              rm -f app/src/main/res/drawable/icon.png
+            fi
           fi
 
           sed -i 's|var UPDATE_URL = "";|var UPDATE_URL = "https://zcwfzh.github.io/awei-book/book.json";|g' app/src/main/assets/index.html
