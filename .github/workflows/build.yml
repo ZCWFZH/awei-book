@@ -19,14 +19,20 @@ jobs:
 
       - name: Build APK
         run: |
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -n1)
-          PLATFORM=$(ls -d "$SDK"/platforms/android-* | sort -V | tail -n1)
-          AJAR="$PLATFORM/android.jar"
+          set -x
 
-          echo "SDK=$SDK"
-          echo "BT=$BT"
-          echo "PLATFORM=$PLATFORM"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export ANDROID_HOME="$SDK"
+          export ANDROID_SDK_ROOT="$SDK"
+
+          SDKM=$(find "$SDK" -name sdkmanager -type f 2>/dev/null | head -n1)
+          if [ -n "$SDKM" ]; then
+            yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+            "$SDKM" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          fi
+
+          BT="$SDK/build-tools/34.0.0"
+          AJAR="$SDK/platforms/android-34/android.jar"
 
           mkdir -p build/gen build/obj build/dex
 
