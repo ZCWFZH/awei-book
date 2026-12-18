@@ -1,0 +1,21 @@
+{
+  "bookName": "阿玮书阁",
+  "author": "阿玮",
+  "description": "阿玮个人原创小说。",
+  "version": 2,
+  "updateTime": "2026-12-19",
+  "chapters": [
+    {
+      "id": "0001",
+      "title": "第一章 残盾裂界",
+      "file": "chapters/0001.txt",
+      "content": "第一章正文占位"
+    },
+    {
+      "id": "0002",
+      "title": "第二章 银绿血战",
+      "file": "chapters/0002.txt",
+      "content": "第二章正文占位"
+    }
+  ]
+}
