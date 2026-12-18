@@ -16,7 +16,7 @@ jobs:
             unzip -o awei_project.zip
           fi
           ls -R app | head -n 50
-
+          sed -i 's|var UPDATE_URL = "";|var UPDATE_URL = "https://zcwfzh.github.io/awei-book/book.json";|g' app/src/main/assets/index.html
       - name: Build APK
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
