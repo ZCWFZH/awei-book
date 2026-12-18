@@ -15,8 +15,7 @@ jobs:
           if [ -f awei_project.zip ]; then
             unzip -o awei_project.zip
           fi
-          ls -R app | head -n 50
-          sed -i 's|var UPDATE_URL = "";|var UPDATE_URL = "https://zcwfzh.github.io/awei-book/book.json";|g' app/src/main/assets/index.html
+
       - name: Build APK
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
@@ -28,6 +27,15 @@ jobs:
             yes | "$SDKM" --licenses >/dev/null 2>&1 || true
             "$SDKM" "platform-tools" "platforms;android-34" "build-tools;35.0.1"
           fi
+
+          mkdir -p app/src/main/res/drawable
+
+          if [ -f icon.png ]; then
+            cp icon.png app/src/main/res/drawable/icon.png
+            sed -i 's|android:label="@string/app_name"|android:icon="@drawable/icon" android:label="@string/app_name"|' app/src/main/AndroidManifest.xml
+          fi
+
+          sed -i 's|var UPDATE_URL = "";|var UPDATE_URL = "https://zcwfzh.github.io/awei-book/book.json";|g' app/src/main/assets/index.html
 
           BT="$SDK/build-tools/35.0.1"
           AJAR="$SDK/platforms/android-34/android.jar"
@@ -54,7 +62,6 @@ jobs:
             $(find build/obj -name "*.class")
 
           cd build
-
           cp base.apk unsigned.apk
           cd dex
           zip -q ../unsigned.apk classes.dex
