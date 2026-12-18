@@ -8,7 +8,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.0.4
+      - uses: actions/checkout@v4
 
       - name: Unzip project
         run: |
@@ -17,22 +17,22 @@ jobs:
           fi
           ls -R app | head -n 50
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK and accept licenses
-        run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
-
       - name: Build APK
         run: |
-          BT="$ANDROID_HOME/build-tools/34.0.0"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -n1)
+          PLATFORM=$(ls -d "$SDK"/platforms/android-* | sort -V | tail -n1)
+          AJAR="$PLATFORM/android.jar"
+
+          echo "SDK=$SDK"
+          echo "BT=$BT"
+          echo "PLATFORM=$PLATFORM"
+
           mkdir -p build/gen build/obj build/dex
 
           "$BT/aapt2" compile --dir app/src/main/res -o build/res.zip
           "$BT/aapt2" link -o build/base.apk \
-            -I "$ANDROID_HOME/platforms/android-34/android.jar" \
+            -I "$AJAR" \
             --manifest app/src/main/AndroidManifest.xml \
             -R build/res.zip \
             -A app/src/main/assets \
@@ -40,11 +40,11 @@ jobs:
             --min-sdk-version 21 --target-sdk-version 34
 
           javac -source 1.8 -target 1.8 \
-            -bootclasspath "$ANDROID_HOME/platforms/android-34/android.jar" \
+            -bootclasspath "$AJAR" \
             -d build/obj \
             $(find app/src/main/java build/gen -name "*.java")
 
-          "$BT/d8" --lib "$ANDROID_HOME/platforms/android-34/android.jar" \
+          "$BT/d8" --lib "$AJAR" \
             --min-api 21 --output build/dex \
             $(find build/obj -name "*.class")
 
