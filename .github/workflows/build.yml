@@ -19,8 +19,6 @@ jobs:
 
       - name: Build APK
         run: |
-          set -x
-
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           export ANDROID_HOME="$SDK"
           export ANDROID_SDK_ROOT="$SDK"
@@ -37,10 +35,11 @@ jobs:
           mkdir -p build/gen build/obj build/dex
 
           "$BT/aapt2" compile --dir app/src/main/res -o build/res.zip
+
           "$BT/aapt2" link -o build/base.apk \
             -I "$AJAR" \
             --manifest app/src/main/AndroidManifest.xml \
-            -R build/res.zip \
+            build/res.zip \
             -A app/src/main/assets \
             --java build/gen \
             --min-sdk-version 21 --target-sdk-version 34
