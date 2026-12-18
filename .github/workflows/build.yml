@@ -26,10 +26,10 @@ jobs:
           SDKM=$(find "$SDK" -name sdkmanager -type f 2>/dev/null | head -n1)
           if [ -n "$SDKM" ]; then
             yes | "$SDKM" --licenses >/dev/null 2>&1 || true
-            "$SDKM" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+            "$SDKM" "platform-tools" "platforms;android-34" "build-tools;35.0.1"
           fi
 
-          BT="$SDK/build-tools/34.0.0"
+          BT="$SDK/build-tools/35.0.1"
           AJAR="$SDK/platforms/android-34/android.jar"
 
           mkdir -p build/gen build/obj build/dex
