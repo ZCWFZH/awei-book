@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "updateTime": "2026-12-19",
+  "books": [
+    {
+      "id": "fuchen",
+      "title": "浮尘谒太虚",
+      "author": "爱吃酸菜鱼的城玮",
+      "cover": "cover.jpg",
+      "file": "book.json",
+      "description": "自那年的诸神黄昏之后，一本功法镇压一个时代的模式早已被取代……"
+    }
+  ]
+}
